@@ -46,6 +46,57 @@ aws --version
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+Create a namespace for Argo CD:
+
+kubectl create namespace argocd
+Apply the Argo CD manifest:
+
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+Check services in Argo CD namespace:
+
+kubectl get svc -n argocd
+Expose Argo CD server using NodePort:
+
+kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
+Forward ports to access Argo CD server:
+
+kubectl port-forward -n argocd service/argocd-server 8443:443 &
+
+
+
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
 ```sh
 npm install
 npm run dev
