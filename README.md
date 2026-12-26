@@ -4,6 +4,48 @@ A responsive creative studio website built with React, Vite and Tailwind CSS v4.
 
 ## Development
 
+-------------------------------------------------------------------------------------------------------------------------------
+# Download eks ctl
+curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz"
+
+# Extract
+tar -xzf eksctl_$(uname -s)_amd64.tar.gz
+
+# Move to /usr/local/bin
+sudo mv eksctl /usr/local/bin/
+
+# Verify
+eksctl version
+-------------------------------------------------------------------------------------------------------------------------------
+Install kubectl on Linux
+
+# Download the latest stable kubectl binary
+curl -LO "https://dl.k8s.io/release/$(curl -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+
+# Make it executable and move to PATH
+chmod +x kubectl
+sudo mv kubectl /usr/local/bin/
+
+# Verify installation
+kubectl version --client
+-------------------------------------------------------------------------------------------------------------------------------
+
+Install AWS CLI on Linux
+
+# Download the installer
+curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+sudo apt install unzip
+# Unzip and run the installer
+unzip awscliv2.zip
+sudo ./aws/install
+
+# Verify
+aws --version
+
+-------------------------------------------------------------------------------------------------------------------------------
+
+
+
 ```sh
 npm install
 npm run dev
