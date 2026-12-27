@@ -67,7 +67,7 @@ kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
 Forward ports to access Argo CD server:
 
 kubectl port-forward -n argocd service/argocd-server 8443:443 &
-
+kubectl get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d; echo
 
 -------------------------------------------------------------------------------------------------------------------------------
 
