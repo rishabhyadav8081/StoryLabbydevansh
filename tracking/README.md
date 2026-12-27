@@ -1,3 +1,7 @@
+# New directly installed Pixel — 2172692469988670
+
+The website now initializes the new Pixel directly after optional consent, independently of the legacy GTM configuration below. It sends scoped PageView, custom InquiryButtonClick (contact CTA, WhatsApp or enquiry submit click), and standard Lead only after the saved response returns success:true. Do not configure this new ID again in GTM or Meta automatic event rules; doing so may duplicate events. Legacy tags below are retained for the older Pixel only, pending an account-level review. Verify both pixel IDs and triggers in Meta Test Events before changing existing campaigns.
+
 # GTM completion checklist — GTM-MRNGTPNF
 
 Website code is configured for this container. Meta Pixel ID is 1680985060372155 (not ad account 2267708726970040).

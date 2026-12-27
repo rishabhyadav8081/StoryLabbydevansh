@@ -9,21 +9,24 @@ const universes = [
     category: 'Live Action',
     description: 'Real crews, cameras and sets. From the first shot to the final edit.',
     profile: 'storylabbyddevansh',
-    reel: 'DeuLFAhyVZd',
+    reel: 'DTpvBsBE-OA',
+    video: 'live-action',
   },
   {
     name: 'StoryLab.AI',
     category: 'Agile AI Advertising',
     description: 'AI ads, reels and films built for the feed.',
     profile: 'storylabbydevansh.ai',
-    reel: 'DdePECaoYOP',
+    reel: 'DffGucaBGax',
+    video: 'ai',
   },
   {
     name: 'StoryLab Black',
     category: 'Premium AI Advertising',
     description: 'Art-directed cinematic campaigns for brands where every detail matters.',
     profile: 'storylabbydevansh.black',
-    reel: 'DdRbtkKyaBJ',
+    reel: 'Dfzy0XAoqaw',
+    video: 'black',
   },
 ];
 
@@ -45,67 +48,77 @@ export function MonthlyViews() {
 }
 
 function UniverseCard({ universe }) {
-  const media = useRef(null);
-  const playPreference = useRef(null);
+  const { name, category, description, profile, reel, video } = universe;
+  const mediaPath = `${import.meta.env.BASE_URL}media/universes/${video}`;
+  const playerRef = useRef(null);
+  const [playPreference, setPlayPreference] = useState(null);
   const [playing, setPlaying] = useState(false);
-  const { name, category, description, profile, reel } = universe;
 
   useEffect(() => {
-    const video = media.current;
+    const player = playerRef.current;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let visible = false;
-    const updatePlayback = () => {
-      if (visible && (playPreference.current ?? !motion.matches)) {
-        video.play().catch(() => {});
+
+    function syncPlayback() {
+      if (visible && (playPreference ?? !motion.matches)) {
+        player.play().catch(() => {});
       } else {
-        video.pause();
+        player.pause();
       }
-    };
+    }
+
     const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.intersectionRatio >= 0.6;
-      updatePlayback();
-    }, { threshold: 0.6 });
-    observer.observe(video);
-    motion.addEventListener('change', updatePlayback);
+      visible = entry.intersectionRatio >= 0.25;
+      syncPlayback();
+    }, { threshold: 0.25 });
+    observer.observe(player);
+    motion.addEventListener('change', syncPlayback);
     return () => {
       observer.disconnect();
-      motion.removeEventListener('change', updatePlayback);
+      motion.removeEventListener('change', syncPlayback);
     };
-  }, []);
+  }, [playPreference]);
 
   function togglePlayback() {
-    const video = media.current;
-    playPreference.current = video.paused;
-    if (video.paused) {
-      video.play().catch(() => {});
+    const player = playerRef.current;
+    const shouldPlay = player.paused;
+    setPlayPreference(shouldPlay);
+    if (shouldPlay) {
+      player.play().catch(() => {});
     } else {
-      video.pause();
+      player.pause();
     }
   }
 
   return (
     <article className="studio-universe">
       <div className="studio-universe-media">
+        {video === 'black' && (
+          <img className="studio-universe-backdrop" src={`${mediaPath}.jpg`} alt="" loading="lazy"/>
+        )}
         <video
-          ref={media}
-          src={`/media/reels/${reel}.mp4`}
-          poster={`/media/reels/${reel}.jpg`}
+          ref={playerRef}
+          src={`${mediaPath}.mp4`}
+          poster={`${mediaPath}.jpg`}
           muted loop playsInline preload="none" aria-hidden="true"
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
         />
+        <button className="studio-universe-play" type="button" onClick={togglePlayback} aria-label={`${playing ? 'Pause' : 'Play'} ${name} background reel`}>
+          {playing ? <Pause size={18} aria-hidden="true"/> : <Play size={18} aria-hidden="true"/>}
+        </button>
       </div>
       <div className="studio-universe-copy">
         <span className="eyebrow">{category}</span>
         <h3>{name}</h3>
         <p>{description}</p>
         <div className="studio-universe-actions">
-          <a className="studio-universe-link" href={`https://www.instagram.com/${profile}/`} target="_blank" rel="noreferrer" aria-label={`${name} on Instagram (opens in a new tab)`}>
+          <a className="studio-universe-reel-link" href={`https://www.instagram.com/reel/${reel}/`} target="_blank" rel="noreferrer" aria-label={`Watch the ${name} reel on Instagram (opens in a new tab)`}>
+            Watch reel <ArrowUpRight size={15} aria-hidden="true"/>
+          </a>
+          <a className="studio-universe-link" href={`https://www.instagram.com/${profile}/`} target="_blank" rel="noreferrer" aria-label={`Visit ${name} on Instagram (opens in a new tab)`}>
             <Instagram size={17} aria-hidden="true"/> Visit Instagram <ArrowUpRight size={15} aria-hidden="true"/>
           </a>
-          <button type="button" className="studio-universe-play" onClick={togglePlayback} aria-label={`${playing ? 'Pause' : 'Play'} ${name} preview`}>
-            {playing ? <Pause size={16} aria-hidden="true"/> : <Play size={16} aria-hidden="true"/>}
-          </button>
         </div>
       </div>
     </article>

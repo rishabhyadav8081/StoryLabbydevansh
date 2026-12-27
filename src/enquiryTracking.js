@@ -7,6 +7,7 @@ export function reportEnquirySuccess(eventId, target = window) {
   if (target.storylabConsent?.get() !== 'accepted') return false;
   target.dataLayer = target.dataLayer || [];
   target.dataLayer.push({event: 'enquiry_success', event_id: eventId, form_id: 'website_enquiry', marketing_consent: 'granted'});
+  try { target.storylabMeta?.track('Lead', eventId); } catch {}
   return true;
 }
 export async function saveEnquiry(endpoint, data, eventId, request = fetch, target = window) {
