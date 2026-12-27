@@ -4,7 +4,7 @@ metadata:
   name: mywebapp
   namespace: proj
 spec:
-  replicas: 2
+  replicas: 8
   selector:
     matchLabels:
       app: mywebapp
