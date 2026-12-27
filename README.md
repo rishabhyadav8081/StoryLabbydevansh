@@ -44,28 +44,13 @@ aws --version
 
 -------------------------------------------------------------------------------------------------------------------------------
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+sudo apt install -y wget gnupg apt-transport-https
+wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
+sudo apt install -y trivy
+trivy --version
 
 -------------------------------------------------------------------------------------------------------------------------------
-
-
-
 
 Create a namespace for Argo CD:
 
@@ -82,8 +67,6 @@ kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
 Forward ports to access Argo CD server:
 
 kubectl port-forward -n argocd service/argocd-server 8443:443 &
-
-
 
 
 -------------------------------------------------------------------------------------------------------------------------------
