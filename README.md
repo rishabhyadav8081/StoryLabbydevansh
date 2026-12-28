@@ -1,123 +1,110 @@
-# StoryLab
+<img width="1440" height="900" alt="Screenshot 2026-12-28 at 5 50 44 PM" src="https://github.com/user-attachments/assets/434b5286-786e-4494-95d3-088fb2f9b849" />
+<img width="1440" height="900" alt="Screenshot 2026-12-28 at 5 50 23 PM" src="https://github.com/user-attachments/assets/e4b9fd3f-09a7-4ed6-821a-44d215308f36" />
+<img width="1440" height="900" alt="Screenshot 2026-12-28 at 5 50 27 PM" src="https://github.com/user-attachments/assets/00fc2515-e062-43dd-b4c3-bf633e6e8165" />
+<img width="1440" height="900" alt="Screenshot 2026-12-28 at 5 50 36 PM" src="https://github.com/user-attachments/assets/e10fcbc2-9b00-4d3a-834f-561bdc53c99c" />
 
-A responsive creative studio website built with React, Vite and Tailwind CSS v4.
+ 
+# 🚀 CI/CD Pipeline Using Jenkins & AWS EC2
 
-## Development
+## 📌 Project Overview
 
--------------------------------------------------------------------------------------------------------------------------------
-# Download eks ctl
-curl -sLO "https://github.com/eksctl-io/eksctl/releases/latest/download/eksctl_$(uname -s)_amd64.tar.gz"
+In this project, I created an AWS EC2 instance and configured its Security Group to allow access to the application port only from my public IP address, ensuring restricted and secure access.
 
-# Extract
-tar -xzf eksctl_$(uname -s)_amd64.tar.gz
+I implemented a multi-stage CI/CD pipeline using Jenkins to automate the application build and deployment process. The pipeline executes multiple stages and deploys the application directly to the AWS EC2 instance.
 
-# Move to /usr/local/bin
-sudo mv eksctl /usr/local/bin/
+The project demonstrates practical implementation of CI/CD automation, cloud infrastructure, and basic security best practices.
 
-# Verify
-eksctl version
--------------------------------------------------------------------------------------------------------------------------------
-Install kubectl on Linux
+## 🛠️ Technologies Used
 
-# Download the latest stable kubectl binary
-curl -LO "https://dl.k8s.io/release/$(curl -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+- AWS EC2
+- AWS Security Groups
+- Jenkins
+- Git & GitHub
+- Docker (if used)
+- Linux (Ubuntu)
+- CI/CD Pipeline
 
-# Make it executable and move to PATH
-chmod +x kubectl
-sudo mv kubectl /usr/local/bin/
+## 🏗️ Architecture
 
-# Verify installation
-kubectl version --client
--------------------------------------------------------------------------------------------------------------------------------
-
-Install AWS CLI on Linux
-
-# Download the installer
-curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
-sudo apt install unzip
-# Unzip and run the installer
-unzip awscliv2.zip
-sudo ./aws/install
-
-# Verify
-aws --version
-
--------------------------------------------------------------------------------------------------------------------------------
-
-sudo apt install -y wget gnupg apt-transport-https
-wget -qO - https://aquasecurity.github.io/trivy-repo/deb/public.key | gpg --dearmor | sudo tee /usr/share/keyrings/trivy.gpg > /dev/null
-echo "deb [signed-by=/usr/share/keyrings/trivy.gpg] https://aquasecurity.github.io/trivy-repo/deb generic main" | sudo tee /etc/apt/sources.list.d/trivy.list
-sudo apt install -y trivy
-trivy --version
-
--------------------------------------------------------------------------------------------------------------------------------
-
-Create a namespace for Argo CD:
-
-kubectl create namespace argocd
-Apply the Argo CD manifest:
-
-kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-Check services in Argo CD namespace:
-
-kubectl get svc -n argocd
-Expose Argo CD server using NodePort:
-
-kubectl patch svc argocd-server -n argocd -p '{"spec": {"type": "NodePort"}}'
-Forward ports to access Argo CD server:
-
-kubectl port-forward -n argocd service/argocd-server 8443:443 &
-kubectl get secret argocd-initial-admin-secret -n argocd -o jsonpath='{.data.password}' | base64 -d; echo
-
--------------------------------------------------------------------------------------------------------------------------------
-
-
-
-
-curl -fsSL -o get_helm.sh https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3
-chmod 700 get_helm.sh
-./get_helm.sh
-
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm repo add stable https://charts.helm.sh/stable
-helm repo update
-kubectl create namespace monitoring
-helm install kind-prometheus prometheus-community/kube-prometheus-stack --namespace monitoring --set prometheus.service.nodePort=30000 --set prometheus.service.type=NodePort --set grafana.service.nodePort=31000 --set grafana.service.type=NodePort --set alertmanager.service.nodePort=32000 --set alertmanager.service.type=NodePort --set prometheus-node-exporter.service.nodePort=32001 --set prometheus-node-exporter.service.type=NodePort
-kubectl get svc -n monitoring
-kubectl get namespace
-
-
-
-kubectl port-forward svc/kind-prometheus-kube-prome-prometheus -n monitoring 9090:9090 --address=0.0.0.0 &
-kubectl port-forward svc/kind-prometheus-grafana -n monitoring 31000:80 --address=0.0.0.0 &
-
-
-graphana-pass-  kubectl get secret kind-prometheus-grafana -n monitoring -o jsonpath='{.data.admin-password}' | base64 -d; echo
--------------------------------------------------------------------------------------------------------------------------------
-
-```sh
-npm install
-npm run dev
+```text
+Developer
+   |
+   | Git Push
+   v
+GitHub Repository
+   |
+   | Webhook / Jenkins Trigger
+   v
+Jenkins CI/CD Pipeline
+   |
+   |-- Stage 1: Source Code Checkout
+   |-- Stage 2: Build
+   |-- Stage 3: Test
+   |-- Stage 4: Docker Build (if applicable)
+   |-- Stage 5: Deployment
+   |
+   v
+AWS EC2 Instance
+   |
+   | Security Group
+   | Allows Application Port
+   | Only from My Public IP
+   v
+Deployed Application
 ```
 
-## Production
+## ⚙️ Project Implementation
 
-```sh
-npm run build
-npm run preview
-```
+### 1. AWS EC2 Setup
+- Created an AWS EC2 instance.
+- Configured the instance with Linux.
+- Set up the required application environment.
+- Configured the Security Group to allow application port access only from my public IP.
+- Restricted unauthorized external access.
 
-Deploy `dist/` to any static hosting provider. No server secrets or environment variables are required.
+### 2. Jenkins CI/CD Pipeline
+Created a Jenkins pipeline with multiple stages to automate the deployment process.
 
-## Content and interactions
+Pipeline stages include:
+- **Checkout:** Pull source code from GitHub.
+- **Build:** Build the application.
+- **Test:** Execute application tests.
+- **Docker Build:** Build the Docker image (if applicable).
+- **Deploy:** Deploy the application to the AWS EC2 instance.
 
-- Content, INR prices, project videos and contact details are adapted from the supplied StoryLab website.
-- The visual direction takes inspiration from Rovenlabs, with an original ivory, charcoal and muted gold treatment.
-- Portfolio category filters and inline video controls support keyboard use. Films play directly in the page without popups.
-- Selecting a pricing package preselects it in the contact form.
-- Enquiries are prepared locally. Visitors explicitly continue to WhatsApp to review and send. There is no backend form submission.
-- Hero video is compressed locally; project posters avoid downloading videos until preview or playback.
-- Scroll reveals and marquee respect reduced-motion preferences; the background video has a pause control.
-- Studio photograph is hosted by Unsplash. Fonts load from Google Fonts with system fallbacks.
+### 3. Application Deployment
+- Automated the deployment process using Jenkins.
+- Deployed the application on AWS EC2.
+- Verified application accessibility through the configured port.
+- Ensured access was restricted through Security Group rules.
 
-Edit services, projects and packages in `src/App.jsx`, and visual styles in `src/styles.css`.
+## 🔐 Security Implementation
+
+- Restricted inbound application port access to my public IP address.
+- Used AWS Security Groups as a network-level firewall.
+- Prevented unrestricted public access to the application.
+- Followed the principle of least privilege for network access.
+
+## 🎯 Key Learnings
+
+- Hands-on experience with AWS EC2 provisioning.
+- Configuring Security Groups for secure application access.
+- Building multi-stage Jenkins CI/CD pipelines.
+- Automating application deployment.
+- Integrating GitHub with Jenkins.
+- Understanding cloud security and deployment workflows.
+
+## 📸 Project Screenshots
+
+Add screenshots of:
+- AWS EC2 Instance
+- Security Group inbound rules
+- Jenkins pipeline stages
+- Successful Jenkins build
+- Deployed application in browser
+
+## 👨‍💻 Author
+
+**Rishabh Yadav**
+
+DevOps Engineer | AWS | Jenkins | Docker | Kubernetes | Terraform | Linux
