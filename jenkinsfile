@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+   tools {
+       nodejs 'node'
+   }
+    stages {
+        stage('git checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/rishabhyadav8081/StoryLabbydevansh.git'
+            }
+        }
+        stage('build stage') {
+            steps {
+               sh 'npm install'
+               sh 'npm run build'
+            }
+        }
+        stage('image build') {
+            steps {
+               sh 'docker build -t myapp:${BUILD_NUMBER} .'
+            }
+        }
+        stage('starting container') {
+            steps {
+               sh 'docker run -d -p 5173:80  myapp:${BUILD_NUMBER}'
+            }
+        }
+    }
+}
